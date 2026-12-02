@@ -1,12 +1,23 @@
 # Backend simple - Práctica Infraestructura y Cómputo en la Nube
 
-Backend mínimo con Express y dos endpoints, pensado para correr dentro de la VM de Multipass en el puerto 3000.
+Fork de Backend mínimo con Express y dos endpoints, para utilizar en el proyecto final de Infraestructura y Cómputo en la Nube.
 
 ## Instalación
 
 ```bash
 npm install
 ```
+
+### Configuración de YAML de AWS
+
+Después de hacer despliegue de contenedores e imágenes de docker en AWS se tiene que especificar los siguientes parámetros en el yaml para garantizar que funcione
+
+- AWS_REGION
+- ECR_REPOSITORY
+- ECS_CLUSTER
+- ECS_SERVICE
+- ECS_TASK_DEFINITION
+- CONTAINER_NAME
 
 ## Ejecución
 
@@ -19,9 +30,11 @@ El servidor queda escuchando en `http://0.0.0.0:3000`, accesible desde fuera de 
 ## Endpoints
 
 ### 1. GET `/`
+
 Devuelve un mensaje de bienvenida y la hora del servidor.
 
 **Ejemplo de respuesta:**
+
 ```json
 {
   "mensaje": "Backend de prueba corriendo correctamente",
@@ -31,14 +44,16 @@ Devuelve un mensaje de bienvenida y la hora del servidor.
 ```
 
 ### 2. GET `/api/saludo/:nombre`
+
 Recibe un nombre por la URL y devuelve un saludo personalizado.
 
-**Ejemplo:** `GET /api/saludo/Fabricio`
+**Ejemplo:** `GET /api/saludo/Sebastian`
 
 **Ejemplo de respuesta:**
+
 ```json
 {
-  "mensaje": "Hola, Fabricio! Bienvenido a la práctica de Node.js."
+  "mensaje": "Hola, Sebastian! Bienvenido a la práctica de Node.js."
 }
 ```
 
