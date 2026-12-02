@@ -6,7 +6,7 @@ const PORT = process.env.PORT || 3000;
 // Endpoint 1: raíz - mensaje de bienvenida con info del servidor
 app.get('/', (req, res) => {
   res.json({
-    mensaje: 'Backend de prueba corriendo incorrectamente',
+    mensaje: 'Backend de prueba corriendo en AWS',
     curso: 'Infraestructura y Cómputo en la Nube',
     hora_servidor: new Date().toISOString()
   });
